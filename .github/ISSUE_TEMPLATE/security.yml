@@ -1,0 +1,15 @@
+name: Security routing
+description: Do not disclose vulnerabilities or secrets in an issue
+title: "[Security routing]: "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include exploit details, credentials, customer data, or private infrastructure information. Follow SECURITY.md and use private vulnerability reporting.
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Private reporting
+      options:
+        - label: I will report sensitive details through the private channel in SECURITY.md.
+          required: true

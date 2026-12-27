@@ -1,0 +1,31 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+auth.json
+
+# Local content packs and raw client media
+content-packs/
+Weeks/
+DROPS/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Runtime and OS artifacts
+*.log
+*.db
+*.sqlite*
+__pycache__/
+.cache/
+node_modules/
+dist/
+build/
+desktop.ini
+.DS_Store

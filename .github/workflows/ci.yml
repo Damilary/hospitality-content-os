@@ -1,0 +1,29 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required docs and public-safe content
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in README.md LICENSE NOTICE CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md SUPPORT.md CHANGELOG.md; do
+            test -s "$file"
+          done
+          if git ls-files | grep -E '(^|/)(\.env|auth\.json|.*token.*\.json|.*credentials.*\.json)$'; then
+            echo "Sensitive filename is tracked."
+            exit 1
+          fi
+          if git grep -En '(\+234|0[789][01][0-9]{8}|file:///|[A-Za-z]:[/\\]Users[/\\])' -- . ':(exclude).github/workflows/ci.yml'; then
+            echo "Potential private phone number or local path found."
+            exit 1
+          fi
