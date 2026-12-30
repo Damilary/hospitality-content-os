@@ -29,3 +29,5 @@ dist/
 build/
 desktop.ini
 .DS_Store
+.venv/
+*.egg-info/

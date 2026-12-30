@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "week_start": "2026-07-13",
+  "markets": [
+    {
+      "id": "willow-bay",
+      "timezone": "America/Chicago",
+      "dayparts": [
+        {"id": "early", "start": "06:00", "end": "16:00"},
+        {"id": "late", "start": "16:00", "end": "06:00"}
+      ],
+      "mix": {"promo": 50, "community": 0, "atmosphere": 0, "proof": 50},
+      "mix_tolerance_pp": 0,
+      "posts_per_venue": {"min": 2, "max": 2, "max_per_day": 1},
+      "min_posts_per_event": 2
+    }
+  ],
+  "venues": [
+    {
+      "id": "ink-and-fig",
+      "market": "willow-bay",
+      "name": "Ink and Fig Supper Room",
+      "kind": "restaurant",
+      "district": "Glass Orchard",
+      "booking_url": "https://ink-and-fig.example/reserve"
+    }
+  ],
+  "events": [
+    {
+      "id": "supper-club",
+      "venue": "ink-and-fig",
+      "name": "Thursday Supper Club",
+      "date": "2026-07-16",
+      "time": "19:00",
+      "guest_details": "A shared-table supper from the fictional seasonal menu."
+    }
+  ],
+  "brand_voice": {
+    "min_caption_chars": 20,
+    "max_caption_chars": 180,
+    "banned_phrases": ["guaranteed viral"],
+    "preferred_cta_verbs": ["reserve", "save"]
+  },
+  "asset_policy": {"min_width": 1080, "min_height": 1080, "max_video_seconds": 30},
+  "posts": [
+    {
+      "id": "supper-invite",
+      "venue": "ink-and-fig",
+      "event": "supper-club",
+      "date": "2026-07-15",
+      "time": "16:00",
+      "pillar": "promo",
+      "caption": "Thursday supper at Ink and Fig starts with a shared table and a seasonal menu.",
+      "cta": "Reserve a place at the table",
+      "offer": "One shared-table place per fictional reservation.",
+      "asset": {"kind": "image", "width": 1080, "height": 1350, "alt_text": "Drawn place setting"}
+    },
+    {
+      "id": "supper-recap",
+      "venue": "ink-and-fig",
+      "event": "supper-club",
+      "date": "2026-07-17",
+      "time": "11:00",
+      "pillar": "proof",
+      "caption": "Take a look at the shared plates from Thursday supper at Ink and Fig.",
+      "cta": "Save this supper idea",
+      "asset": {"kind": "video", "width": 1080, "height": 1920, "duration_seconds": 30}
+    }
+  ]
+}

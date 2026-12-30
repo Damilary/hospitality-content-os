@@ -8,22 +8,49 @@ permissions:
   contents: read
 
 jobs:
-  verify-public-hygiene:
-    runs-on: ubuntu-latest
+  verify:
+    name: Verify (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.11'
+          - os: ubuntu-latest
+            python: '3.14'
+          - os: windows-latest
+            python: '3.14'
     steps:
       - uses: actions/checkout@v4
-      - name: Check required docs and public-safe content
-        shell: bash
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install runtime requirements
+        run: python -m pip install -r requirements.txt
+      - name: Validate docs, public hygiene and all example packs
+        run: python -m scripts.check_repository
+      - name: Run tests, including all CLI commands and failure exits
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test machine and human output
         run: |
-          set -euo pipefail
-          for file in README.md LICENSE NOTICE CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md SUPPORT.md CHANGELOG.md; do
-            test -s "$file"
-          done
-          if git ls-files | grep -E '(^|/)(\.env|auth\.json|.*token.*\.json|.*credentials.*\.json)$'; then
-            echo "Sensitive filename is tracked."
-            exit 1
-          fi
-          if git grep -En '(\+234|0[789][01][0-9]{8}|file:///|[A-Za-z]:[/\\]Users[/\\])' -- . ':(exclude).github/workflows/ci.yml'; then
-            echo "Potential private phone number or local path found."
-            exit 1
-          fi
+          python -m hospitality_os validate examples/two-market-launch.json --json
+          python -m hospitality_os calendar examples/two-market-launch.json
+          python -m hospitality_os plan examples/two-market-launch.json --json
+          python -m hospitality_os quality examples/two-market-launch.json --date 2026-07-07 --json
+          python -m hospitality_os review examples/two-market-launch.json
+          python -m hospitality_os review examples/two-market-launch.json --json
+          python -m hospitality_os plan examples/weekly-supper.json --json
+      - name: Install and exercise packaged CLI outside the checkout
+        shell: pwsh
+        run: |
+          $pack = (Resolve-Path 'examples/two-market-launch.json').Path
+          python -m pip install --no-deps .
+          Set-Location $env:RUNNER_TEMP
+          hospitality-os --help
+          hospitality-os validate $pack --json
+      - name: Check Git whitespace
+        run: git diff --check HEAD^ HEAD

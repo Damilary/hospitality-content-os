@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hospitality weekly content pack",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,47}(?![\\s\\S])"
+    },
+    "clock": {
+      "type": "string",
+      "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?![\\s\\S])"
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "week_start": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "format": "date"
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "dayparts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "start": {
+                  "$ref": "#/$defs/clock"
+                },
+                "end": {
+                  "$ref": "#/$defs/clock"
+                }
+              },
+              "required": [
+                "id",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "mix": {
+            "type": "object",
+            "properties": {
+              "promo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "community": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "atmosphere": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "proof": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "promo",
+              "community",
+              "atmosphere",
+              "proof"
+            ],
+            "additionalProperties": false
+          },
+          "mix_tolerance_pp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "posts_per_venue": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "max_per_day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "max_per_day"
+            ],
+            "additionalProperties": false
+          },
+          "min_posts_per_event": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "timezone",
+          "dayparts",
+          "mix",
+          "mix_tolerance_pp",
+          "posts_per_venue",
+          "min_posts_per_event"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "venues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "market": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "hotel",
+              "lounge",
+              "restaurant",
+              "event-space"
+            ]
+          },
+          "district": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "booking_url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "market",
+          "name",
+          "kind",
+          "district",
+          "booking_url"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "venue": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "format": "date"
+          },
+          "time": {
+            "$ref": "#/$defs/clock"
+          },
+          "guest_details": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "venue",
+          "name",
+          "date",
+          "time",
+          "guest_details"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "brand_voice": {
+      "type": "object",
+      "properties": {
+        "min_caption_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "max_caption_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "banned_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "preferred_cta_verbs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "min_caption_chars",
+        "max_caption_chars",
+        "banned_phrases",
+        "preferred_cta_verbs"
+      ],
+      "additionalProperties": false
+    },
+    "asset_policy": {
+      "type": "object",
+      "properties": {
+        "min_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_video_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "min_width",
+        "min_height",
+        "max_video_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "venue": {
+            "$ref": "#/$defs/id"
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "format": "date"
+          },
+          "time": {
+            "$ref": "#/$defs/clock"
+          },
+          "pillar": {
+            "enum": [
+              "promo",
+              "community",
+              "atmosphere",
+              "proof"
+            ]
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "cta": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "asset": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "image",
+                  "video"
+                ]
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duration_seconds": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "alt_text": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "event": {
+            "$ref": "#/$defs/id"
+          },
+          "offer": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "venue",
+          "date",
+          "time",
+          "pillar",
+          "caption",
+          "cta",
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "performance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "post": {
+            "$ref": "#/$defs/id"
+          },
+          "impressions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "engagements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booking_clicks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bookings": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "post",
+          "impressions",
+          "engagements",
+          "booking_clicks",
+          "bookings"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "version",
+    "week_start",
+    "markets",
+    "venues",
+    "events",
+    "brand_voice",
+    "asset_policy",
+    "posts"
+  ],
+  "additionalProperties": false
+}
