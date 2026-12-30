@@ -11,4 +11,13 @@ Contributions to Hospitality Content OS are welcome via pull requests.
 
 ## Branches and checks
 
-Use `feat/<scope>`, `fix/<scope>`, `docs/<scope>`, or `chore/<scope>` branches. Automated CI checks required documentation files and scans tracked files for sensitive filenames, local paths, and phone numbers.
+Use `feat/<scope>`, `fix/<scope>`, `docs/<scope>`, or `chore/<scope>` branches. Stage only intended changes, then run these commands from the repository root:
+
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.check_repository
+python -m unittest discover -s tests -v
+git diff --cached --check
+```
+
+The repository checks examine tracked files, validate all example packs, and flag common credential and contact patterns, legacy terms and broken inline relative Markdown links. Use only independently invented examples with reserved `.example` booking hosts. Review every changed file for private details the automated checks cannot recognize.

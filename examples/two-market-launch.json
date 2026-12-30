@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "week_start": "2026-07-06",
+  "markets": [
+    {
+      "id": "amber-coast",
+      "timezone": "Africa/Lagos",
+      "dayparts": [
+        {
+          "id": "morning",
+          "start": "06:00",
+          "end": "12:00"
+        },
+        {
+          "id": "afternoon",
+          "start": "12:00",
+          "end": "17:00"
+        },
+        {
+          "id": "evening",
+          "start": "17:00",
+          "end": "06:00"
+        }
+      ],
+      "mix": {
+        "promo": 25,
+        "community": 25,
+        "atmosphere": 25,
+        "proof": 25
+      },
+      "mix_tolerance_pp": 0,
+      "posts_per_venue": {
+        "min": 4,
+        "max": 6,
+        "max_per_day": 2
+      },
+      "min_posts_per_event": 2
+    },
+    {
+      "id": "paper-harbor",
+      "timezone": "Europe/London",
+      "dayparts": [
+        {
+          "id": "morning",
+          "start": "06:00",
+          "end": "12:00"
+        },
+        {
+          "id": "afternoon",
+          "start": "12:00",
+          "end": "18:00"
+        },
+        {
+          "id": "evening",
+          "start": "18:00",
+          "end": "06:00"
+        }
+      ],
+      "mix": {
+        "promo": 25,
+        "community": 25,
+        "atmosphere": 25,
+        "proof": 25
+      },
+      "mix_tolerance_pp": 0,
+      "posts_per_venue": {
+        "min": 4,
+        "max": 6,
+        "max_per_day": 2
+      },
+      "min_posts_per_event": 2
+    }
+  ],
+  "venues": [
+    {
+      "id": "lantern-fern",
+      "name": "Lantern Fern Hotel",
+      "kind": "hotel",
+      "market": "amber-coast",
+      "district": "Cloudglass Quarter",
+      "booking_url": "https://lantern-fern.example/reserve"
+    },
+    {
+      "id": "paper-moon",
+      "name": "Paper Moon Lounge",
+      "kind": "lounge",
+      "market": "amber-coast",
+      "district": "Cloudglass Quarter",
+      "booking_url": "https://paper-moon.example/reserve"
+    },
+    {
+      "id": "copper-spoon",
+      "name": "Copper Spoon Restaurant",
+      "kind": "restaurant",
+      "market": "paper-harbor",
+      "district": "Inkwell Quarter",
+      "booking_url": "https://copper-spoon.example/reserve"
+    }
+  ],
+  "events": [
+    {
+      "id": "lantern-fern-event",
+      "venue": "lantern-fern",
+      "name": "Courtyard Preview",
+      "guest_details": "A guided walkthrough of the fictional hotel’s courtyard and rooms.",
+      "date": "2026-07-10",
+      "time": "19:00"
+    },
+    {
+      "id": "paper-moon-event",
+      "venue": "paper-moon",
+      "name": "Listening Night",
+      "guest_details": "A seated instrumental listening session with limited fictional seating.",
+      "date": "2026-07-10",
+      "time": "19:00"
+    },
+    {
+      "id": "copper-spoon-event",
+      "venue": "copper-spoon",
+      "name": "Tasting Counter",
+      "guest_details": "A four-course tasting-menu preview; dietary notes confirmed at booking.",
+      "date": "2026-07-10",
+      "time": "19:00"
+    }
+  ],
+  "brand_voice": {
+    "min_caption_chars": 24,
+    "max_caption_chars": 220,
+    "banned_phrases": [
+      "best ever",
+      "guaranteed viral"
+    ],
+    "preferred_cta_verbs": [
+      "book",
+      "save",
+      "explore",
+      "reserve"
+    ]
+  },
+  "asset_policy": {
+    "min_width": 1080,
+    "min_height": 1080,
+    "max_video_seconds": 45
+  },
+  "posts": [
+    {
+      "id": "lantern-fern-promo",
+      "date": "2026-07-07",
+      "time": "12:30",
+      "venue": "lantern-fern",
+      "pillar": "promo",
+      "cta": "Reserve a preview seat",
+      "caption": "Lantern Fern Hotel: Preview reservations are open for the Friday session.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "lantern-fern-event",
+      "offer": "One preview seat per fictional reservation; capacity limited."
+    },
+    {
+      "id": "lantern-fern-community",
+      "date": "2026-07-08",
+      "time": "09:00",
+      "venue": "lantern-fern",
+      "pillar": "community",
+      "cta": "Save the guest guide",
+      "caption": "Lantern Fern Hotel: Our team shares what to expect on your first visit.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      }
+    },
+    {
+      "id": "lantern-fern-atmosphere",
+      "date": "2026-07-10",
+      "time": "17:30",
+      "venue": "lantern-fern",
+      "pillar": "atmosphere",
+      "cta": "Explore the room",
+      "caption": "Lantern Fern Hotel: See the room before guests arrive for the evening.",
+      "asset": {
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "id": "lantern-fern-proof",
+      "date": "2026-07-11",
+      "time": "01:00",
+      "venue": "lantern-fern",
+      "pillar": "proof",
+      "cta": "Book the next visit",
+      "caption": "Lantern Fern Hotel: A look back at how Friday’s preview came together.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "lantern-fern-event"
+    },
+    {
+      "id": "paper-moon-promo",
+      "date": "2026-07-07",
+      "time": "12:30",
+      "venue": "paper-moon",
+      "pillar": "promo",
+      "cta": "Reserve a preview seat",
+      "caption": "Paper Moon Lounge: Preview reservations are open for the Friday session.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "paper-moon-event",
+      "offer": "One preview seat per fictional reservation; capacity limited."
+    },
+    {
+      "id": "paper-moon-community",
+      "date": "2026-07-08",
+      "time": "09:00",
+      "venue": "paper-moon",
+      "pillar": "community",
+      "cta": "Save the guest guide",
+      "caption": "Paper Moon Lounge: Our team shares what to expect on your first visit.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      }
+    },
+    {
+      "id": "paper-moon-atmosphere",
+      "date": "2026-07-10",
+      "time": "17:30",
+      "venue": "paper-moon",
+      "pillar": "atmosphere",
+      "cta": "Explore the room",
+      "caption": "Paper Moon Lounge: See the room before guests arrive for the evening.",
+      "asset": {
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "id": "paper-moon-proof",
+      "date": "2026-07-11",
+      "time": "01:00",
+      "venue": "paper-moon",
+      "pillar": "proof",
+      "cta": "Book the next visit",
+      "caption": "Paper Moon Lounge: A look back at how Friday’s preview came together.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "paper-moon-event"
+    },
+    {
+      "id": "copper-spoon-promo",
+      "date": "2026-07-07",
+      "time": "12:30",
+      "venue": "copper-spoon",
+      "pillar": "promo",
+      "cta": "Reserve a preview seat",
+      "caption": "Copper Spoon Restaurant: Preview reservations are open for the Friday session.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "copper-spoon-event",
+      "offer": "One preview seat per fictional reservation; capacity limited."
+    },
+    {
+      "id": "copper-spoon-community",
+      "date": "2026-07-08",
+      "time": "09:00",
+      "venue": "copper-spoon",
+      "pillar": "community",
+      "cta": "Save the guest guide",
+      "caption": "Copper Spoon Restaurant: Our team shares what to expect on your first visit.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      }
+    },
+    {
+      "id": "copper-spoon-atmosphere",
+      "date": "2026-07-10",
+      "time": "17:30",
+      "venue": "copper-spoon",
+      "pillar": "atmosphere",
+      "cta": "Explore the room",
+      "caption": "Copper Spoon Restaurant: See the room before guests arrive for the evening.",
+      "asset": {
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "id": "copper-spoon-proof",
+      "date": "2026-07-11",
+      "time": "01:00",
+      "venue": "copper-spoon",
+      "pillar": "proof",
+      "cta": "Book the next visit",
+      "caption": "Copper Spoon Restaurant: A look back at how Friday’s preview came together.",
+      "asset": {
+        "kind": "image",
+        "width": 1080,
+        "height": 1350,
+        "alt_text": "Illustration of a fictional hospitality setting."
+      },
+      "event": "copper-spoon-event"
+    }
+  ],
+  "performance": [
+    {
+      "post": "lantern-fern-promo",
+      "impressions": 125,
+      "engagements": 12,
+      "booking_clicks": 5,
+      "bookings": 1
+    },
+    {
+      "post": "lantern-fern-community",
+      "impressions": 250,
+      "engagements": 24,
+      "booking_clicks": 10,
+      "bookings": 2
+    },
+    {
+      "post": "lantern-fern-atmosphere",
+      "impressions": 375,
+      "engagements": 36,
+      "booking_clicks": 15,
+      "bookings": 3
+    },
+    {
+      "post": "lantern-fern-proof",
+      "impressions": 500,
+      "engagements": 48,
+      "booking_clicks": 20,
+      "bookings": 4
+    },
+    {
+      "post": "paper-moon-promo",
+      "impressions": 125,
+      "engagements": 12,
+      "booking_clicks": 5,
+      "bookings": 1
+    },
+    {
+      "post": "paper-moon-community",
+      "impressions": 250,
+      "engagements": 24,
+      "booking_clicks": 10,
+      "bookings": 2
+    },
+    {
+      "post": "paper-moon-atmosphere",
+      "impressions": 375,
+      "engagements": 36,
+      "booking_clicks": 15,
+      "bookings": 3
+    },
+    {
+      "post": "paper-moon-proof",
+      "impressions": 500,
+      "engagements": 48,
+      "booking_clicks": 20,
+      "bookings": 4
+    },
+    {
+      "post": "copper-spoon-promo",
+      "impressions": 125,
+      "engagements": 12,
+      "booking_clicks": 5,
+      "bookings": 1
+    },
+    {
+      "post": "copper-spoon-community",
+      "impressions": 250,
+      "engagements": 24,
+      "booking_clicks": 10,
+      "bookings": 2
+    },
+    {
+      "post": "copper-spoon-atmosphere",
+      "impressions": 375,
+      "engagements": 36,
+      "booking_clicks": 15,
+      "bookings": 3
+    }
+  ]
+}

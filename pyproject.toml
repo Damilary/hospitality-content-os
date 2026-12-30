@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hospitality-content-os"
+version = "1.1.0"
+description = "Local hospitality content calendar, quality gates, and booking reviews"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Abdulrahman Damilare Jimoh"}, {name = "Veloce Creative"}]
+dependencies = ["jsonschema==4.26.0", "tzdata==2025.2"]
+
+[project.urls]
+Repository = "https://github.com/Damilary/hospitality-content-os"
+"Veloce Creative" = "https://github.com/veloce-creative"
+
+[project.scripts]
+hospitality-os = "hospitality_os.cli:main"
+
+[tool.setuptools]
+packages = ["hospitality_os", "hospitality_os._schemas"]
+
+[tool.setuptools.package-dir]
+"hospitality_os._schemas" = "schemas"
+
+[tool.setuptools.package-data]
+"hospitality_os._schemas" = ["*.json"]
