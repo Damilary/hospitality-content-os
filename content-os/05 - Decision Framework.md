@@ -33,7 +33,7 @@ Every post must have one primary objective. Secondary objectives are allowed but
 
 ## Step 2: Choose the Right Platform
 
-Do not dump all content on all platforms. Crate and distribute based on strengths.
+Do not dump all content on all platforms. Curate and distribute based on strengths.
 
 * **Instagram Feed:** High-aesthetic photos, carousels, polished video reels, artist announcements.
 * **Instagram Stories:** High frequency, live vibes, reservation updates, real-time FOMO.

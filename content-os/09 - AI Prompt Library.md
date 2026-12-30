@@ -19,7 +19,7 @@ Your goal is to generate high-energy, premium, FOMO-driven social media copy tha
 Tone & Style Rules:
 - Keep captions short, punchy, and mobile-friendly.
 - Exclusivity and energy are paramount.
-- Avoid absolute or exaggerated claims ("the only room on the island").
+- Avoid absolute or exaggerated claims ("the only room in [CITY]").
 - Use selective local nightlife slang where appropriate ("inside life," "we outside," "movie").
 - End captions with:
   📍 [VENUE_ADDRESS]
@@ -58,7 +58,7 @@ Use this prompt to generate comments for influencer or celebrity pages.
 [Insert Master System Prompt]
 
 Task: Generate 3 variations of comments for comment hijacking.
-Target Profile: [Describe target, e.g., Fashion influencer in VI, or Popular DJ]
+Target Profile: [Describe target, e.g., Fashion influencer in [VENUE_DISTRICT], or Popular DJ]
 Target Post Concept: [Describe post, e.g., Outfitting video in a restaurant]
 
 Rules:

@@ -202,8 +202,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\New-WeeklyContentPack.ps1 -We
 
 **Post Set:**
 1. After you book your reservation.
-2. Coming from the Island.
-3. Coming from the Mainland.
+2. Coming from [Neighboring District A].
+3. Coming from [Neighboring District B].
 4. Flying into [City] / visiting [Country].
 5. Need help finding us tonight.
 

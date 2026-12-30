@@ -25,7 +25,7 @@ On Monday morning, the designated social manager must pull platform metrics and 
 * **Reel Audit:** Identify the best performing Reel from the weekend. Log views, shares, and top comments.
 * **Carousel Audit:** Identify which slide had the highest retention (based on comment references).
 * **CTA Conversion Audit:** Check total unique clicks on the WhatsApp bio link.
-* **Competitor Monitoring:** Brief audit of top VI competitor stories from the weekend (e.g., Zaza, Monarch, Quilox) to track attendance trends.
+* **Competitor Monitoring:** Brief audit of top local competitor stories from the weekend (e.g., [Competitor A], [Competitor B], [Competitor C]) to track attendance trends.
 
 ---
 

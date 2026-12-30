@@ -12,7 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ('README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md',
             'LICENSE', 'NOTICE', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', 'schemas/pack.schema.json', 'pyproject.toml')
 # Construct historical terms without republishing them in this repository.
-BANNED = ('Damilary ' + 'Cre8tive Concept', 'Abdulrah' + 'mon', 'Loud ' + 'Lagos', 'Loud' + 'OS')
+BANNED = (
+    'Damilary ' + 'Cre8tive Concept',
+    'Abdulrah' + 'mon',
+    'Loud ' + 'Lagos',
+    'Loud' + 'OS',
+    'loud_' + 'friday',
+    'Qui' + 'lox',
+    'Za' + 'za',
+    'Mon' + 'arch',
+    'Van' + 'iti',
+    'Club ' + 'DNA',
+)
+BANNED_REGEX = re.compile(r'(?i)(?<![a-z])' + 'w' + r'\s+' + 'bar' + r'(?![a-z])')
 ATTRIBUTION = ('Abdulrahman Damilare Jimoh', '[Veloce Creative](https://github.com/veloce-creative)')
 SENSITIVE_NAME = re.compile(r'(?i)^(?:\.env(?:\..*)?|(?:auth|credentials[^.]*|[^.]*token[^.]*)\.json|.*\.(?:key|pem|pfx|db|sqlite3?|png|jpe?g|webp|mp4|mov))$')
 LOCAL_PATH = re.compile(r'(?i)' + 'file:' + r'///|[a-z]:[/\\]Users[/\\]')
@@ -31,7 +43,7 @@ FENCE = re.compile(r'^\s{0,3}(`{3,}|~{3,})(.*)$')
 
 def privacy(text):
     text = unquote(text)
-    if any(term.casefold() in text.casefold() for term in BANNED):
+    if any(term.casefold() in text.casefold() for term in BANNED) or BANNED_REGEX.search(text):
         yield 'historical brand or spelling'
     for label, pattern in (('email', EMAIL), ('credential pattern', SECRET), ('local path', LOCAL_PATH)):
         if pattern.search(text):

@@ -17,7 +17,7 @@
 - Energetic, but not noisy for no reason.
 - Confident, but not desperate.
 - Social-media native, but not generic.
-- locally rooted, but not forced slang.
+- Locally rooted, but not forced slang.
 
 ---
 
@@ -52,7 +52,7 @@
 
 Do not use:
 
-- "The only room on the island."
+- "The only room in [CITY]."
 - "The best club in [City]."
 - Long comment-copy that reads like an ad.
 - Captions that mention everything at once: venue, food, tables, lineup, all CTAs, all hashtags.

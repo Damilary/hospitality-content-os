@@ -11,7 +11,7 @@ YYYY-MM-DD_to_YYYY-MM-DD_Content_Pack
 Example:
 
 ```text
-YYYY-MM-DD_to_YYYY-MM-DD_Content_Pack
+2026-07-06_to_2026-07-12_Content_Pack
 ```
 
 ## Folder Structure
@@ -74,9 +74,9 @@ YYYYMMDD_event_platform_intent_###.ext
 Examples:
 
 ```text
-20260712_echo_sunday_ig_carousel_cover_001.jpg
-20260712_echo_sunday_story_crowd_003.mp4
-20260711_loud_friday_tiktok_dj_drop_002.mp4
+20260712_signature_sunday_ig_carousel_cover_001.jpg
+20260712_signature_sunday_story_crowd_003.mp4
+20260711_signature_friday_tiktok_dj_drop_002.mp4
 ```
 
 ## Intent Rules

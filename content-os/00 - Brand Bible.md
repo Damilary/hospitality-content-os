@@ -64,4 +64,4 @@ The [Brand Name] voice is confident, energetic, and FOMO-driven. We speak like a
 * **The Music Lover:** Attends for specific DJs, MCs, and sound curation. They fuel the dancefloor energy.
 
 ### Positioning Statement
-[Brand Name] is not just a club; it is the definitive destination for premium nightlife on the Island. Located at [VENUE_ADDRESS], it stands as the ultimate theater of celebration.
+[Brand Name] is not just a club; it is the definitive destination for premium nightlife in [CITY]. Located at [VENUE_ADDRESS], it stands as the ultimate theater of celebration.

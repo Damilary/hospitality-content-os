@@ -27,7 +27,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 10:00 AM | Instagram | Carousel | Engagement |  | Swipe/FOMO | Draft |
 | 2:00 PM | Stories | Reminder | Reservations |  | Book table | Draft |
-| 8:30 PM | Reel/TikTok | Reach |  | Energy/FOMO | Draft |
+| 8:30 PM | Instagram/TikTok | Reel | Reach |  | Energy/FOMO | Draft |
 
 ---
 

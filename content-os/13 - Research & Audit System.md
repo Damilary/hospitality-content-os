@@ -58,11 +58,11 @@ Track local nightlife competitors weekly:
 
 | Competitor | What To Observe |
 | --- | --- |
-| Quilox | Legacy nightlife positioning, celebrity use, table culture. |
-| Zaza | Visual polish, dining/lounge transition, guest lifestyle. |
-| W Bar | Premium room presentation and event lineup. |
-| Vaniti [City] | Influencer and fashion crowd movement. |
-| Club DNA | Youth crowd and party energy. |
+| [Competitor A] | Legacy nightlife positioning, celebrity use, table culture. |
+| [Competitor B] | Visual polish, dining/lounge transition, guest lifestyle. |
+| [Competitor C] | Premium room presentation and event lineup. |
+| [Competitor D] | Influencer and fashion crowd movement. |
+| [Competitor E] | Youth crowd and party energy. |
 
 Do not copy competitors directly. Extract the mechanism, then adapt it to [Brand Name].
 

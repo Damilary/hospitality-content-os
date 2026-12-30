@@ -36,7 +36,7 @@ $$\text{Reel Success} = \text{Immediate Visual Hook} + \text{Trending/Dynamic Au
 
 * **Visual Hook:** Close-up of ice/bottles, DJ drop, or crowd screaming.
 * **Audio Transition:** Beat drop synced perfectly with a visual change (slow-mo to fast cuts).
-* **On-Screen Text:** Short, high-contrast text overlay (e.g., "The Island had a movie last night...").
+* **On-Screen Text:** Short, high-contrast text overlay (e.g., "[CITY] had a movie last night...").
 
 ### Carousel Swipe-Retention Formula
 Carousels must drive swipe behavior to tell the algorithm the user is highly engaged.

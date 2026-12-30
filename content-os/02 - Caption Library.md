@@ -64,7 +64,7 @@ Keep the language clean, elite, and culturally relevant. Avoid generic words.
 To keep the tone elite and protect the brand’s premium positioning, all copywriters and AI assistants must follow these strict verbal boundaries:
 
 ### ❌ Never Say...
-* *"The best club in [City]"* or *"the only room on the island"* (Avoid absolute claims; confidence should speak through the vibe, not desperate boasting).
+* *"The best club in [City]"* or *"the only room in [CITY]"* (Avoid absolute claims; confidence should speak through the vibe, not desperate boasting).
 * *"Cheap drinks"* or *"affordable tables"* (Never discount or use budget-focused vocabulary; we sell luxury experiences).
 * *"Come party with us tonight!"* (Avoid direct salesy calls; instead, paint the picture and invite them to pull up).
 * *"It's going to be lit"* (Avoid overused, generic internet slang; keep it sophisticated).

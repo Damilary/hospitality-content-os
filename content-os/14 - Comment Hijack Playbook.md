@@ -20,7 +20,7 @@ The goal is not to spam. The goal is to sound human, relevant, confident, and me
 1. Keep comments short: one or two sentences.
 2. Sound like a nightlife insider, not an advert.
 3. Match the creator's post energy before mentioning [Brand Name].
-4. Avoid absolute claims such as "the only room on the island."
+4. Avoid absolute claims such as "the only room in [CITY]."
 5. Do not overuse reservation language in comments. Curiosity first, conversion later.
 6. Tag `@[BRAND_HANDLE]` only when it reads naturally.
 7. Never promise free entry, hosting, tables, appearances, or collaborations unless management approved it.
@@ -35,8 +35,6 @@ The goal is not to spam. The goal is to sound human, relevant, confident, and me
 If you're bringing this energy outside, make sure the destination matches. We're outside at @[BRAND_HANDLE] this weekend. See you there.
 ```
 
-Status: Used on 2026-07-09 for an Instagram reel conversation.
-
 Why it works:
 
 - It matches the creator's energy.
@@ -49,7 +47,7 @@ Why it works:
 Avoid:
 
 ```text
-The only place to be on the island is [Brand Name]. Book now.
+The only place to be in [CITY] is [Brand Name]. Book now.
 ```
 
 Prefer:

@@ -30,14 +30,14 @@ Every Monday morning, run the automated folder generator script to create the cu
 
 ### Step 2: Intake & Sorting
 * Drop all raw media (images/videos) received from photographers/designers into `00_INBOX_From_Drive/`.
-* Librarian Agent parses incoming context, adds notes to `10_Notes/context_intake.md` (via `your context intake log`).
+* Team or AI assistant parses incoming context and adds notes to `10_Notes/context_intake.md`.
 
 ### Step 3: Media Curation
 * Review inbox media and move files to:
   * `01_Feed_Carousels/` for static slide posts.
   * `02_Reels_and_TikTok/` for video assets.
   * `03_Story_Uploads/` for immediate stories.
-* Archive unselected assets in `09_Hold_For_Review/`.
+* Archive unselected assets in `09_Hold_For_Review_Do_Not_Delete/`.
 
 ### Step 4: Copywriting & Approval
 * Draft all copy inside `06_Copy_Bank/captions.md`.

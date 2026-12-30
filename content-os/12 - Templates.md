@@ -20,8 +20,9 @@ When creating a new weekly content pack, the following folders are generated to 
 ├── 04_Snapchat_Staging/         # Staged clips specifically for Snap stories
 ├── 05_Promo_Graphics/           # Lineup flyers and branding graphic banners
 ├── 06_Copy_Bank/                # Folder containing the active captions.md
-├── 07_Posted_Receipts/          # Screenshots/receipts of published posts
-└── 09_Hold_For_Review/                  # Deprecated or unselected media assets
+├── 07_Selected_For_Posting/     # Final approved assets queued for publishing
+├── 08_Posted_Receipts/          # Screenshots/receipts of published posts
+└── 09_Hold_For_Review_Do_Not_Delete/ # Unselected media assets retained for review
 ```
 
 ---

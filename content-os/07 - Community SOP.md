@@ -48,7 +48,7 @@ Instagram comments should usually be shorter than captions. The best comment fee
 Avoid:
 
 ```text
-The only place to be on the island is [Brand Name]. Book now.
+The only place to be in [CITY] is [Brand Name]. Book now.
 ```
 
 Prefer:
@@ -56,8 +56,6 @@ Prefer:
 ```text
 If you're bringing this energy outside, make sure the destination matches. We're outside at @[BRAND_HANDLE] this weekend. See you there.
 ```
-
-Usage note: this preferred version was marked as used from the pasted 2026-07-09 context.
 
 ### Category 1: Celebrity Posts
 * **Goal:** Direct attention to [Brand Name] when celebrities post about being in [City] or going out.
