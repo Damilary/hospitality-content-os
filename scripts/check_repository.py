@@ -1,9 +1,9 @@
 """Check release docs, public data boundaries and every tracked example pack."""
 
-from pathlib import Path
 import re
 import subprocess
 import sys
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from hospitality_os.core import load_pack
@@ -26,7 +26,10 @@ BANNED = (
 )
 BANNED_REGEX = re.compile(r'(?i)(?<![a-z])' + 'w' + r'\s+' + 'bar' + r'(?![a-z])')
 ATTRIBUTION = ('Abdulrahman Damilare Jimoh', '[Veloce Creative](https://github.com/veloce-creative)')
-SENSITIVE_NAME = re.compile(r'(?i)^(?:\.env(?:\..*)?|(?:auth|credentials[^.]*|[^.]*token[^.]*)\.json|.*\.(?:key|pem|pfx|db|sqlite3?|png|jpe?g|webp|mp4|mov))$')
+SENSITIVE_NAME = re.compile(
+    r'(?i)^(?:\.env(?:\..*)?|(?:auth|credentials[^.]*|[^.]*token[^.]*)\.json'
+    r'|.*\.(?:key|pem|pfx|db|sqlite3?|png|jpe?g|webp|mp4|mov))$'
+)
 LOCAL_PATH = re.compile(r'(?i)' + 'file:' + r'///|[a-z]:[/\\]Users[/\\]')
 EMAIL = re.compile(r'(?i)[\w.+%-]+@[a-z\d.-]+\.[a-z]{2,}')
 DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}\b')
@@ -75,7 +78,7 @@ def markdown(path, text, tracked):
             yield f'line {number}: trailing whitespace'
         for target in LINK.findall(line):
             target = unquote(target.strip('<>').split('#', 1)[0])
-            if not target or re.match(r'^[a-z][a-z0-9+.-]*:', target, re.I):
+            if not target or re.match(r'^[a-z][a-z0-9+.-]*:', target, re.IGNORECASE):
                 continue
             dest = (path.parent / target).resolve()
             if not dest.is_relative_to(ROOT) or not (dest in tracked or
@@ -114,7 +117,8 @@ def main():
             try:
                 pack = load_pack(path)
                 if any(not fictional_booking(v['booking_url']) for v in pack.venues.values()):
-                    findings.append(f'{label}: example booking links must use the fictional .example/reserve convention')
+                    msg = f'{label}: example booking links must use the fictional .example/reserve convention'
+                    findings.append(msg)
                 for result in (pack.plan(), pack.quality()):
                     findings.extend(f'{label}: {issue["code"]}' for issue in result['findings'])
                 if pack.metrics:
