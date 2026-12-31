@@ -8,6 +8,26 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned runtime requirements and static analysis tools
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install --no-deps .
+          python -m pip install "ruff>=0.9,<1" "mypy>=1.14,<3" "types-jsonschema>=4.23,<5"
+      - name: Run Ruff lint checks
+        run: ruff check hospitality_os scripts tests
+      - name: Run mypy type checks
+        run: mypy hospitality_os scripts tests
+
   verify:
     name: Verify (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
@@ -25,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -44,13 +64,82 @@ jobs:
           python -m hospitality_os review examples/two-market-launch.json
           python -m hospitality_os review examples/two-market-launch.json --json
           python -m hospitality_os plan examples/weekly-supper.json --json
-      - name: Install and exercise packaged CLI outside the checkout
+      - name: Build and exercise wheel CLI outside the checkout
         shell: pwsh
         run: |
-          $pack = (Resolve-Path 'examples/two-market-launch.json').Path
-          python -m pip install --no-deps .
-          Set-Location $env:RUNNER_TEMP
-          hospitality-os --help
-          hospitality-os validate $pack --json
+          $ErrorActionPreference = 'Stop'
+          function Assert-Exit {
+            param([int]$Expected, [string]$Label)
+            if ($LASTEXITCODE -ne $Expected) {
+              throw "$Label exited with $LASTEXITCODE (expected $Expected)"
+            }
+          }
+          $launch = (Resolve-Path 'examples/two-market-launch.json').Path
+          $supper = (Resolve-Path 'examples/weekly-supper.json').Path
+          $wheelDir = Join-Path $env:RUNNER_TEMP 'hcos-wheel'
+          if (Test-Path $wheelDir) { Remove-Item -Recurse -Force $wheelDir }
+          New-Item -ItemType Directory -Path $wheelDir | Out-Null
+          try {
+            python -m pip wheel --no-deps --wheel-dir $wheelDir .
+            Assert-Exit 0 'pip wheel'
+            $wheel = Get-ChildItem -Path $wheelDir -Filter '*.whl' | Select-Object -First 1
+            if (-not $wheel) { throw 'No wheel file produced' }
+            python -m pip install --no-deps --force-reinstall $wheel.FullName
+            Assert-Exit 0 'pip install wheel'
+            Push-Location $env:RUNNER_TEMP
+            try {
+              hospitality-os --help | Out-Null
+              Assert-Exit 0 'hospitality-os --help'
+              hospitality-os validate $launch --json | Out-Null
+              Assert-Exit 0 'validate launch'
+              hospitality-os calendar $launch | Out-Null
+              Assert-Exit 0 'calendar launch'
+              hospitality-os plan $launch --json | Out-Null
+              Assert-Exit 0 'plan launch'
+              hospitality-os quality $launch --date 2026-07-07 --json | Out-Null
+              Assert-Exit 0 'quality launch'
+              hospitality-os review $launch | Out-Null
+              Assert-Exit 0 'review launch'
+              hospitality-os review $launch --json | Out-Null
+              Assert-Exit 0 'review launch --json'
+              hospitality-os validate $supper --json | Out-Null
+              Assert-Exit 0 'validate supper'
+              hospitality-os calendar $supper --json | Out-Null
+              Assert-Exit 0 'calendar supper'
+              hospitality-os plan $supper --json | Out-Null
+              Assert-Exit 0 'plan supper'
+              hospitality-os quality $supper --json | Out-Null
+              Assert-Exit 0 'quality supper'
+              hospitality-os review $supper | Out-Null
+              Assert-Exit 2 'review planning-only supper'
+              $global:LASTEXITCODE = 0
+            } finally {
+              Pop-Location
+            }
+          } finally {
+            if (Test-Path $wheelDir) { Remove-Item -Recurse -Force $wheelDir }
+          }
       - name: Check Git whitespace
-        run: git diff --check HEAD^ HEAD
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $emptyTree = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
+          git diff --check $emptyTree HEAD -- ':!*.md'
+          if ($LASTEXITCODE -ne 0) { throw 'Whitespace errors found in non-Markdown tracked files' }
+          $eventName = '${{ github.event_name }}'
+          if ($eventName -eq 'pull_request') {
+            $base = '${{ github.event.pull_request.base.sha }}'
+            $head = '${{ github.sha }}'
+            git diff --check "$base...$head"
+            if ($LASTEXITCODE -ne 0) { throw 'Whitespace errors found in pull request diff' }
+          } else {
+            $before = '${{ github.event.before }}'
+            $head = '${{ github.sha }}'
+            if ($before -and ($before -notmatch '^0+$')) {
+              git cat-file -e "$before^{commit}" 2>$null
+              if ($LASTEXITCODE -eq 0) {
+                git diff --check "$before..$head"
+                if ($LASTEXITCODE -ne 0) { throw 'Whitespace errors found in pushed diff' }
+              }
+            }
+          }

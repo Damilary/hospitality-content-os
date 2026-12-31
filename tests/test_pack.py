@@ -1,15 +1,14 @@
 import copy
-from datetime import date
 import json
-from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from hospitality_os.core import PackError, load_pack
 from scripts.check_repository import BANNED, ROOT, fictional_booking, markdown, privacy
-
 
 EXAMPLE = ROOT / 'examples' / 'two-market-launch.json'
 
@@ -59,11 +58,11 @@ class PackTests(unittest.TestCase):
     def test_malformed_market_policy(self):
         for field, value, message in [
             ('timezone', 'Not/AZone', 'IANA timezone'),
-            ('mix', dict(promo=26, community=25, atmosphere=25, proof=25), 'total 100'),
-            ('posts_per_venue', dict(min=8, max=10, max_per_day=1), 'impossible'),
-            ('dayparts', [dict(id='early', start='00:00', end='12:00')], 'cover all'),
-            ('dayparts', [dict(id='all', start='00:00', end='00:00'),
-                          dict(id='early', start='00:00', end='12:00')], 'overlapping'),
+            ('mix', {'promo': 26, 'community': 25, 'atmosphere': 25, 'proof': 25}, 'total 100'),
+            ('posts_per_venue', {'min': 8, 'max': 10, 'max_per_day': 1}, 'impossible'),
+            ('dayparts', [{'id': 'early', 'start': '00:00', 'end': '12:00'}], 'cover all'),
+            ('dayparts', [{'id': 'all', 'start': '00:00', 'end': '00:00'},
+                          {'id': 'early', 'start': '00:00', 'end': '12:00'}], 'overlapping'),
         ]:
             with self.subTest(field=field, message=message):
                 sample = copy.deepcopy(self.sample)
@@ -166,10 +165,11 @@ class PackTests(unittest.TestCase):
         self.assertEqual(review['missing'], ['copper-spoon-proof'])
         self.sample['performance'][0].update(booking_clicks=30, bookings=20)
         changed = self.load().review()
-        self.assertEqual(changed['booking_conversion_pct'], round(100 * changed['bookings'] / changed['booking_clicks'], 2))
+        expected_rate = round(100 * changed['bookings'] / changed['booking_clicks'], 2)
+        self.assertEqual(changed['booking_conversion_pct'], expected_rate)
 
     def test_review_zero_and_absent_metrics(self):
-        row = {key: 0 for key in ('impressions', 'engagements', 'booking_clicks', 'bookings')}
+        row = dict.fromkeys(('impressions', 'engagements', 'booking_clicks', 'bookings'), 0)
         self.sample['performance'] = [dict(row, post=self.sample['posts'][0]['id'])]
         review = self.load().review()
         self.assertIsNone(review['booking_conversion_pct'])

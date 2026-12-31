@@ -1,10 +1,10 @@
 """Validation and deterministic planning/reporting for one Monday-based week."""
 
+import json
+import re
 from collections import Counter
 from datetime import date, timedelta
-import json
 from pathlib import Path
-import re
 from typing import Any
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -64,7 +64,7 @@ def _index(rows, label, key='id'):
 
 
 def _issue(code, subject, detail):
-    return dict(code=code, subject=subject, detail=detail)
+    return {'code': code, 'subject': subject, 'detail': detail}
 
 
 class Pack:
@@ -133,9 +133,17 @@ class Pack:
         for key, post in self.posts.items():
             venue = self.venues[post['venue']]
             market = self.markets[venue['market']]
-            rows.append(dict(post=key, date=post['date'], time=post['time'], market=market['id'],
-                             timezone=market['timezone'], venue=venue['id'], pillar=post['pillar'],
-                             event=post.get('event'), daypart=self.clock[market['id']][minute(post['time'])]))
+            rows.append({
+                'post': key,
+                'date': post['date'],
+                'time': post['time'],
+                'market': market['id'],
+                'timezone': market['timezone'],
+                'venue': venue['id'],
+                'pillar': post['pillar'],
+                'event': post.get('event'),
+                'daypart': self.clock[market['id']][minute(post['time'])],
+            })
         return sorted(rows, key=lambda r: (r['date'], r['market'], r['time'], r['venue'], r['post']))
 
     def plan(self) -> dict[str, Any]:
@@ -149,11 +157,14 @@ class Pack:
             for pillar in PILLARS:
                 count, target = counts[pillar], market['mix'][pillar]
                 drift = count * 100 - target * total
-                mix[pillar] = dict(count=count, target_pct=target,
-                                   actual_pct=round(count * 100 / total, 2) if total else None,
-                                   drift_pp=round(drift / total, 2) if total else None,
-                                   direction=('add' if drift < 0 else 'reduce')
-                                   if total and abs(drift) > market['mix_tolerance_pp'] * total else None)
+                mix[pillar] = {
+                    'count': count,
+                    'target_pct': target,
+                    'actual_pct': round(count * 100 / total, 2) if total else None,
+                    'drift_pp': round(drift / total, 2) if total else None,
+                    'direction': ('add' if drift < 0 else 'reduce')
+                    if total and abs(drift) > market['mix_tolerance_pp'] * total else None,
+                }
                 if mix[pillar]['direction']:
                     findings.append(_issue('mix-drift', mid, f'{pillar}: {mix[pillar]["direction"]} share'))
             if not total and market['posts_per_venue']['min']:
@@ -165,7 +176,8 @@ class Pack:
                 rows = [r for r in market_rows if r['venue'] == vid]
                 bounds = market['posts_per_venue']
                 if not bounds['min'] <= len(rows) <= bounds['max']:
-                    findings.append(_issue('weekly-cadence', vid, f'{len(rows)} posts; expected {bounds["min"]}–{bounds["max"]}'))
+                    detail = f'{len(rows)} posts; expected {bounds["min"]}–{bounds["max"]}'
+                    findings.append(_issue('weekly-cadence', vid, detail))
                 days = Counter(r['date'] for r in rows)
                 slots = Counter((r['date'], r['time']) for r in rows)
                 for day, count in sorted(days.items()):
@@ -186,20 +198,37 @@ class Pack:
                         event_slot = (event['date'], event['time'])
                         if (row['pillar'] == 'proof' and slot < event_slot or
                                 row['pillar'] == 'promo' and slot > event_slot):
-                            findings.append(_issue('event-timing', row['post'], 'Promo cannot follow an event; proof cannot precede it'))
+                            detail = 'Promo cannot follow an event; proof cannot precede it'
+                            findings.append(_issue('event-timing', row['post'], detail))
                         else:
                             valid += 1
                     minimum = market['min_posts_per_event']
                     if valid < minimum:
                         findings.append(_issue('event-cadence', eid, f'{valid} eligible posts; needs {minimum}'))
-                    events.append(dict(event=eid, date=event['date'], time=event['time'], posts=valid, minimum=minimum))
+                    events.append({
+                        'event': eid,
+                        'date': event['date'],
+                        'time': event['time'],
+                        'posts': valid,
+                        'minimum': minimum,
+                    })
                 dayparts = Counter(r['daypart'] for r in rows)
-                venues.append(dict(venue=vid, posts=len(rows), weekly_target=bounds,
-                                   per_day=dict(sorted(days.items())),
-                                   per_daypart={p['id']: dayparts[p['id']] for p in market['dayparts']}, events=events))
-            markets.append(dict(market=mid, timezone=market['timezone'], mix=mix, venues=venues))
-        return dict(ok=not findings, week_start=self.start.isoformat(), markets=markets,
-                    calendar=calendar, findings=findings)
+                venues.append({
+                    'venue': vid,
+                    'posts': len(rows),
+                    'weekly_target': bounds,
+                    'per_day': dict(sorted(days.items())),
+                    'per_daypart': {p['id']: dayparts[p['id']] for p in market['dayparts']},
+                    'events': events,
+                })
+            markets.append({'market': mid, 'timezone': market['timezone'], 'mix': mix, 'venues': venues})
+        return {
+            'ok': not findings,
+            'week_start': self.start.isoformat(),
+            'markets': markets,
+            'calendar': calendar,
+            'findings': findings,
+        }
 
     def quality(self, day=None) -> dict[str, Any]:
         if day is not None and not self.start <= day <= self.end:
@@ -229,7 +258,12 @@ class Pack:
                 findings.append(_issue('asset-duration', key, 'Video duration missing or above configured maximum'))
             if asset['kind'] == 'image' and ('alt_text' not in asset or 'duration_seconds' in asset):
                 findings.append(_issue('asset-image', key, 'Images need alt text and must not declare a duration'))
-        return dict(ok=not findings, date=day.isoformat() if day else None, checked=checked, findings=findings)
+        return {
+            'ok': not findings,
+            'date': day.isoformat() if day else None,
+            'checked': checked,
+            'findings': findings,
+        }
 
     def review(self) -> dict[str, Any]:
         def summarize(ids):
@@ -246,8 +280,8 @@ class Pack:
 
         if not self.metrics:
             raise PackError('Review requires at least one reported performance row')
-        by_market = {key: [] for key in sorted(self.markets)}
-        by_venue = {key: [] for key in sorted(self.venues)}
+        by_market: dict[str, list[str]] = {key: [] for key in sorted(self.markets)}
+        by_venue: dict[str, list[str]] = {key: [] for key in sorted(self.venues)}
         for key, post in self.posts.items():
             by_venue[post['venue']].append(key)
             by_market[self.venues[post['venue']]['market']].append(key)

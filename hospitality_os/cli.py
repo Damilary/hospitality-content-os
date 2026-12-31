@@ -1,12 +1,11 @@
 """Command-line entry point; never publishes or calls external services."""
 
 import argparse
-from datetime import date
 import json
 import sys
+from datetime import date
 
 from .core import load_pack
-
 
 COMMANDS = {
     'validate': 'Validate pack schema and cross-references',
@@ -47,10 +46,15 @@ def main(argv=None):
         pack = load_pack(args.pack)
         name = args.command
         if name == 'validate':
-            result = dict(ok=True, week_start=pack.start.isoformat(), markets=len(pack.markets),
-                          venues=len(pack.venues), posts=len(pack.posts))
+            result = {
+                'ok': True,
+                'week_start': pack.start.isoformat(),
+                'markets': len(pack.markets),
+                'venues': len(pack.venues),
+                'posts': len(pack.posts),
+            }
         elif name == 'calendar':
-            result = dict(ok=True, week_start=pack.start.isoformat(), calendar=pack.calendar())
+            result = {'ok': True, 'week_start': pack.start.isoformat(), 'calendar': pack.calendar()}
         elif name == 'quality':
             day = date.fromisoformat(args.date) if args.date else None
             if day and args.date != day.isoformat():
