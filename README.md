@@ -4,6 +4,10 @@ Plan a publishing week, check pre-publish quality, and review booking results ac
 
 Created by **Abdulrahman Damilare Jimoh** and **[Veloce Creative](https://github.com/veloce-creative)**.
 
+## Why I built this
+
+When I ran weekly content operations across multiple event nights, the bottleneck was rarely writing a single caption. It was keeping briefs, dayparts, event promos, post-event recaps, approvals, and booking links aligned across venues when everything moved through chat threads on tight deadlines. I generalized that operating workflow into this local schema-validated CLI and guide library so hospitality teams can plan a week, catch publishing errors early, and review aggregate booking signals without handing live posting access to any script.
+
 ## Quickstart
 
 Use Python 3.11 or later. Create a virtual environment with `python -m venv .venv` and activate it (`source .venv/bin/activate` on Unix; `.venv\Scripts\Activate.ps1` in PowerShell). From the repository root:
