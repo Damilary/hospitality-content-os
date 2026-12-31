@@ -112,6 +112,7 @@ jobs:
               Assert-Exit 0 'quality supper'
               hospitality-os review $supper | Out-Null
               Assert-Exit 2 'review planning-only supper'
+              $global:LASTEXITCODE = 0
             } finally {
               Pop-Location
             }
